@@ -15,7 +15,8 @@ positions and contact, plus imprint and privacy pages.
 
 - [Vite](https://vite.dev) + [Vue](https://vuejs.org) 3 (`<script setup>`, TypeScript) + [Tailwind CSS](https://tailwindcss.com) 4, `vue-router`, [lucide](https://lucide.dev) icons
 - Charts drawn with [D3](https://d3js.org) (`d3-scale`, `d3-shape`, `d3-array`) and Vue: efficiency of each model against the outdoor temperature, units built per year and CO₂ saved
-- A landscape in SVG layers in the hero that moves in parallax while you scroll, the heat pump drawn in front; switched off for visitors who prefer reduced motion
+- Laid out like a technical datasheet: numbered sections, IBM Plex Sans with IBM Plex Mono for figures, a temperature scale from cold to warm in the hero, the footer as the title block of a drawing
+- Photos that move in parallax while you scroll, the drawn heat pumps on the product cards; motion switched off for visitors who prefer reduced motion
 - Photos turned into responsive WebP files at build time (`vite-imagetools`)
 - No cookies, no external fonts, maps or scripts
 
@@ -43,6 +44,8 @@ npm run build    # type check, then the site in dist/
 | Headings and texts of a section | its component in `src/components/` |
 | Imprint and privacy policy | `src/views/ImpressumView.vue`, `src/views/DatenschutzView.vue` |
 | A photo | put it in `src/assets/` and import it in `src/data/images.ts` with its alt text |
+| The temperature scale in the hero | `src/components/ThermalScale.vue` |
+| Refrigerant comparison | `refrigerants` in `src/components/SustainabilitySection.vue` |
 | Colours, fonts | `src/main.css` (tokens at the top) |
 
 The build runs `vue-tsc` first: a missing or misspelt field, or a section

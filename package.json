@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
-    "@fontsource/ibm-plex-sans-condensed": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@lucide/vue": "^1.52.0",
     "d3-array": "^3.2.4",
     "d3-scale": "^4.0.2",

@@ -111,3 +111,13 @@ export const products: Product[] = [
     drawing: 'large',
   },
 ]
+
+/** Leistungszahl eines Modells bei einer Außentemperatur, linear zwischen den Messpunkten. */
+export function copAt(product: Product, temp: number) {
+  const points = product.cop
+  const after = points.findIndex((p) => p.temp >= temp)
+  if (after <= 0) return points[after === 0 ? 0 : points.length - 1]!.value
+  const a = points[after - 1]!
+  const b = points[after]!
+  return a.value + ((b.value - a.value) * (temp - a.temp)) / (b.temp - a.temp)
+}

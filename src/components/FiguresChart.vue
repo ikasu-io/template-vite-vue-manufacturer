@@ -59,7 +59,7 @@ const kt = (tons: number) => `${de(Math.round(tons / 1000))} kt`
 
 <template>
   <figure ref="root" :data-drawn="drawn" class="figures-chart">
-    <svg :width="width" :height="height" class="block" role="img" :aria-labelledby="`${id}-title`">
+    <svg :width="width" :height="height" class="block font-mono" role="img" :aria-labelledby="`${id}-title`">
       <title :id="`${id}-title`">
         Gebaute Wärmepumpen je Jahr von {{ series[0]?.year }} bis {{ series.at(-1)?.year }}, zuletzt
         {{ de(series.at(-1)?.units ?? 0) }} Geräte; eingespartes CO₂ bis dahin rund {{ kt(series.at(-1)?.co2 ?? 0) }}.
@@ -90,8 +90,7 @@ const kt = (tons: number) => `${de(Math.round(tons / 1000))} kt`
           :y="yUnits(d.units)"
           :width="x.bandwidth()"
           :height="yUnits(0) - yUnits(d.units)"
-          :fill="active === i ? 'var(--color-heat-dark)' : 'var(--color-heat)'"
-          rx="2"
+          :fill="active === i ? '#ff9a5c' : 'var(--color-heat)'"
         />
       </g>
       <text
@@ -126,9 +125,9 @@ const kt = (tons: number) => `${de(Math.round(tons / 1000))} kt`
         @pointerleave="active = null"
       />
     </svg>
-    <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+    <figcaption class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-line)] pt-4 font-mono text-xs">
       <span class="flex flex-wrap gap-x-5 gap-y-1">
-        <span class="inline-flex items-center gap-2"><span class="size-3 rounded-sm bg-heat" /> Gebaute Geräte je Jahr</span>
+        <span class="inline-flex items-center gap-2"><span class="size-2.5 bg-heat" /> Gebaute Geräte je Jahr</span>
         <span class="inline-flex items-center gap-2"><span class="h-0.5 w-4 bg-meadow" /> Eingespartes CO₂, Summe (Kilotonnen, geschätzt)</span>
       </span>
       <span class="tabular-nums" aria-live="polite">

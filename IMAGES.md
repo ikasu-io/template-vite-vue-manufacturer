@@ -15,7 +15,7 @@ site. They do not show real places, people, products or brands.
 Images from Gemini carry Google's invisible SynthID watermark, which marks
 them as AI-generated.
 
-The landscape in the hero, the drawings of the heat pumps, the logo and
-the favicon are SVG drawings made for this site, under the same licence.
-The fonts IBM Plex Sans and IBM Plex Sans Condensed are under the SIL Open
-Font License and come from [Fontsource](https://fontsource.org) packages.
+The drawings of the heat pumps, the logo and the favicon are SVG drawings
+made for this site, under the same licence. The fonts IBM Plex Sans and
+IBM Plex Mono are under the SIL Open Font License and come from
+[Fontsource](https://fontsource.org) packages.

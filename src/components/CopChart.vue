@@ -9,7 +9,7 @@ import { curveMonotoneX, line } from 'd3-shape'
 
 import { de } from '@/composables/format'
 import { useWidth } from '@/composables/useWidth'
-import { products, type Product } from '@/data/products'
+import { copAt, products } from '@/data/products'
 
 const margin = { top: 20, right: 12, bottom: 44, left: 36 }
 const id = useId()
@@ -36,16 +36,6 @@ const path = computed(() =>
     .curve(curveMonotoneX),
 )
 
-/** COP eines Modells bei einer Temperatur, linear zwischen den Messpunkten. */
-function copAt(product: Product, t: number) {
-  const points = product.cop
-  const after = points.findIndex((p) => p.temp >= t)
-  if (after <= 0) return points[after === 0 ? 0 : points.length - 1]!.value
-  const a = points[after - 1]!
-  const b = points[after]!
-  return a.value + ((b.value - a.value) * (t - a.temp)) / (b.temp - a.temp)
-}
-
 const visible = computed(() => products.filter((p) => shown.value.includes(p.id)))
 const readings = computed(() =>
   visible.value.map((p) => ({ product: p, value: copAt(p, temp.value) })).sort((a, b) => b.value - a.value),
@@ -64,10 +54,11 @@ function onPointer(event: PointerEvent) {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-line bg-white p-4 sm:p-8">
+  <div class="border-t border-graphite bg-white/70 p-5 sm:p-8">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h3 class="text-2xl">Effizienz bei Kälte</h3>
+        <p class="label text-steel">Abb. 3 — Leistungszahl über Außentemperatur</p>
+        <h3 class="mt-3 text-[1.85rem]">Effizienz bei Kälte</h3>
         <p class="mt-1 max-w-xl text-steel">
           Leistungszahl (COP): wie viele Kilowattstunden Wärme aus einer Kilowattstunde Strom werden, bei 35 °C
           Vorlauftemperatur.
@@ -79,11 +70,11 @@ function onPointer(event: PointerEvent) {
           :key="product.id"
           type="button"
           :aria-pressed="shown.includes(product.id)"
-          class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors aria-pressed:border-graphite aria-pressed:bg-cloud aria-[pressed=false]:border-line aria-[pressed=false]:text-steel"
+          class="inline-flex h-9 items-center gap-2 border px-3 font-mono text-xs transition-colors aria-pressed:border-graphite aria-pressed:bg-paper aria-[pressed=false]:border-line aria-[pressed=false]:text-steel"
           @click="toggle(product.id)"
         >
           <span
-            class="size-3 rounded-full"
+            class="size-2.5 rounded-full"
             :style="{ background: shown.includes(product.id) ? product.color : 'transparent', boxShadow: `inset 0 0 0 2px ${product.color}` }"
           />
           {{ product.name }}
@@ -97,7 +88,7 @@ function onPointer(event: PointerEvent) {
         :viewBox="`0 0 ${width} ${height}`"
         :width="width"
         :height="height"
-        class="block touch-pan-y select-none"
+        class="block touch-pan-y select-none font-mono"
         role="img"
         :aria-labelledby="`${id}-title`"
         @pointermove="onPointer"
@@ -124,7 +115,7 @@ function onPointer(event: PointerEvent) {
         />
         <g v-for="tick in y.ticks(5)" :key="`y${tick}`">
           <line :x1="margin.left" :x2="width - margin.right" :y1="y(tick)" :y2="y(tick)" stroke="var(--color-line)" />
-          <text :x="margin.left - 10" :y="y(tick)" dy="0.32em" text-anchor="end" class="fill-steel text-[13px]">
+          <text :x="margin.left - 10" :y="y(tick)" dy="0.32em" text-anchor="end" class="fill-steel text-[12px]">
             {{ de(tick) }}
           </text>
         </g>
@@ -134,7 +125,7 @@ function onPointer(event: PointerEvent) {
           :x="x(tick)"
           :y="height - margin.bottom + 22"
           text-anchor="middle"
-          class="fill-steel text-[13px]"
+          class="fill-steel text-[12px]"
         >
           {{ tick }} °C
         </text>
@@ -146,7 +137,7 @@ function onPointer(event: PointerEvent) {
           :d="path(product.cop) ?? undefined"
           fill="none"
           :stroke="product.color"
-          stroke-width="3"
+          stroke-width="2.5"
           stroke-linecap="round"
         />
 
@@ -164,12 +155,12 @@ function onPointer(event: PointerEvent) {
       </svg>
     </div>
 
-    <div class="mt-4 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+    <div class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-[1fr_auto] sm:items-center">
       <label class="flex items-center gap-4 text-sm">
-        <span class="w-36 shrink-0">Außentemperatur <strong class="tabular-nums">{{ temp }} °C</strong></span>
+        <span class="shrink-0 whitespace-nowrap">Außentemperatur <strong class="tabular-nums">{{ temp }} °C</strong></span>
         <input v-model.number="temp" type="range" :min="minTemp" :max="maxTemp" step="1" class="w-full accent-heat-dark" />
       </label>
-      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm tabular-nums" aria-live="polite">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tabular-nums" aria-live="polite">
         <li v-for="r in readings" :key="r.product.id" class="flex items-center gap-1.5">
           <span class="size-2.5 rounded-full" :style="{ background: r.product.color }" />
           {{ r.product.name }}: <strong>{{ de(r.value) }}</strong>

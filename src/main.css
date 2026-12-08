@@ -1,23 +1,24 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/ibm-plex-sans';
-@import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
-@import '@fontsource/ibm-plex-sans-condensed/latin-700.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
 
 /* Farben und Schriften. Eine Farbe hier ändern, und die ganze Seite folgt,
-   auch die Landschaft im Kopf und die Diagramme. */
+   auch das Temperaturband im Kopf und die Diagramme. */
 @theme {
-  --color-cloud: #f2f4f5;
-  --color-graphite: #1c2329;
-  --color-steel: #56616b;
-  --color-line: #d8dde1;
+  --color-paper: #f4f3ee;
+  --color-cloud: #e9e7e0;
+  --color-graphite: #1b2127;
+  --color-steel: #535c65;
+  --color-line: #d5d2c9;
   --color-heat: #e8590c;
-  --color-heat-dark: #b8460a;
+  --color-heat-dark: #b5450a;
   --color-frost: #2f7fb8;
   --color-frost-dark: #23628f;
   --color-meadow: #6e9b3e;
+  --color-meadow-dark: #416a1b;
 
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-condensed: 'IBM Plex Sans Condensed', 'IBM Plex Sans Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
 @layer base {
@@ -26,17 +27,18 @@
     scroll-padding-top: 5rem;
   }
   body {
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-graphite);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
-  h3 {
-    font-family: var(--font-condensed);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  h3,
+  h4 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     text-wrap: balance;
   }
   ::selection {
@@ -47,14 +49,69 @@
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem;
-  padding-inline: 1rem;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
   @media (min-width: 40rem) {
-    padding-inline: 1.5rem;
-  }
-  @media (min-width: 64rem) {
     padding-inline: 2rem;
   }
+  @media (min-width: 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Kleine Beschriftung in Schreibmaschinenschrift, wie auf einem Datenblatt. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Der Verlauf von kalt nach warm, das Zeichen der Seite. */
+@utility bg-thermal {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-frost) 0%,
+    color-mix(in oklab, var(--color-frost), #fff 45%) 30%,
+    color-mix(in oklab, var(--color-heat), #fff 55%) 62%,
+    var(--color-heat) 100%
+  );
+}
+
+/* Ecken wie Schnittmarken um ein Foto. */
+@utility crop-marks {
+  position: relative;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border-color: var(--color-graphite);
+  }
+  &::before {
+    top: -8px;
+    left: -8px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  &::after {
+    right: -8px;
+    bottom: -8px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+  }
+}
+
+/* Feines Millimeterraster hinter dem Kopf. */
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-graphite) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-graphite) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 95%);
 }
 
 @media (prefers-reduced-motion: reduce) {
